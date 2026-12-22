@@ -1,0 +1,9 @@
+round,leaflet,stop_deg,released_upper_deg,released_lower_deg,rebuilt_upper_deg,rebuilt_lower_deg
+1,lower,0,36.0,0.0,36.0,0.0
+1,lower,72,36.0,-72.0,36.0,-72.0
+1,upper,72,72.0,-72.0,72.0,-72.0
+1,upper,0,0.0,-72.0,0.0,-72.0
+2,upper,72,72.0,-72.0,72.0,-72.0
+2,upper,0,0.0,-72.0,0.0,-72.0
+2,lower,0,0.0,0.0,0.0,0.0
+2,lower,72,0.0,-72.0,0.0,-72.0

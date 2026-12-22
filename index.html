@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mechanical design portfolio</title>
+<style>
+:root{--ink:#132f39;--paper:#f5f6f1;--teal:#006e67;--muted:#475d62;--border:#d7dfdc}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Segoe UI",Arial,sans-serif}
+main{width:min(1170px,93%);margin:auto;padding:30px 0 38px}
+nav,.head,footer,.tools,.meta{display:flex;justify-content:space-between;align-items:center;gap:14px}
+nav{border-bottom:1px solid #b1c0bf;padding-bottom:16px}
+small,b{font:700 13px/1.45 "Cascadia Mono",Consolas,monospace;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+nav small:first-child:before{content:'';display:inline-block;width:7px;height:7px;border:3px solid var(--teal);border-radius:50%;margin-right:9px;vertical-align:-1px}
+nav small:last-child{color:var(--muted)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5vw,70px);line-height:1.08;letter-spacing:-.052em;font-weight:650}
+h2{margin:8px 0 13px;font-size:clamp(25px,2.6vw,34px);line-height:1.1;letter-spacing:-.04em;font-weight:650}
+.head{align-items:flex-end;margin:32px 0 26px}.head p{margin-top:13px;color:var(--muted)}
+section{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+article{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 12px 34px #1735400b}
+img,video{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#10222f}
+figure{margin:0;position:relative}
+figcaption{background:#102633;color:#e1eded;font-size:15px;display:flex;gap:12px;padding:8px 16px;align-items:center;justify-content:space-between}
+figcaption button{display:inline-flex;align-items:center;background:none;border:1px solid #7a989e;gap:9px;padding:10px 12px;min-height:44px}
+figcaption button:before{content:"";border-left:10px solid #81e1d5;border-top:7px solid transparent;border-bottom:7px solid transparent}
+figcaption button[data-playing="true"]:before{height:14px;width:4px;border:solid #81e1d5;border-width:0 3px}
+figcaption a{color:#a7e6dd}
+[hidden]{display:none}
+.copy{padding:25px 27px}.copy p{color:#3d565e}
+button,.link{cursor:pointer;font:600 15px/1.3 "Segoe UI",sans-serif;text-decoration:none;display:inline-block;border-radius:6px;padding:12px 17px;color:white;background:var(--ink);border:1px solid var(--ink);white-space:nowrap}
+.link:hover,button:hover{background:#22535a}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ed9440;outline-offset:4px}
+a{color:var(--teal);font-weight:650;text-underline-offset:3px}.tools{justify-content:flex-start;gap:20px;flex-wrap:wrap;font-size:15px;margin-top:20px}
+details{border-top:1px solid var(--border);padding:17px 0 0;margin-top:22px;font-size:16px}
+details p{margin:12px 0}.numbers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:15px 0;margin:22px 0}
+.numbers span{font-size:14px;color:var(--muted)}.numbers strong{display:block;font-size:25px;letter-spacing:-.03em;color:var(--ink);font-weight:600;line-height:1.25}
+summary{cursor:pointer;font-weight:650}footer{margin-top:28px;padding-top:18px;border-top:1px solid #b1c0bf;color:var(--muted);font-size:14px}
+@media(max-width:870px){.head{align-items:start;flex-direction:column}section{grid-template-columns:1fr}main{width:min(94%,590px)}.head{margin:23px 0}.copy{padding:21px 19px}footer{display:block}.numbers strong{font-size:21px}.numbers span{font-size:13px}nav small{font-size:11px}}
+article{min-width:0}
+@media(max-width:490px){figcaption{font-size:14px;padding:8px 10px;gap:8px}figcaption button{font-size:14px;padding:9px}.tools{gap:15px}nav{flex-wrap:wrap;gap:6px}.numbers{gap:6px}.copy{padding:18px 15px}}
+</style>
+<main>
+<nav><small>Mechanical design</small><small>SOLIDWORKS &nbsp; / &nbsp; 01–02</small></nav>
+<header class="head"><div><h1>How the parts move</h1><p>Two assembly studies in hinge travel, gear engagement and mechanical clearance.</p></div>
+<button id="btn" hidden aria-controls="valvePreview eggPreview">Play previews</button></header>
+<section>
+<article>
+<figure>
+<img id="valvePreview" src="assets/valve.png" alt="Bileaflet valve with two independently pivoting leaflets inside the housing">
+<figcaption><button id="valvePlay" aria-controls="valvePreview" hidden>Play valve</button><span>0–72° per leaflet</span></figcaption>
+</figure>
+<div class="copy"><b>01 / Assembly kinematics · Rev B</b><h2>Bileaflet heart valve</h2>
+<p>Rounding the outer edges reduced the seated gap from 0.790 to 0.350 mm at the midpoint. Both leaflets still turn independently on their original pivots.</p>
+<div class="numbers"><span><strong>0–72°</strong>per leaflet</span><span><strong>18</strong>full cycles</span><span><strong>8/8</strong>manual stops</span></div>
+<div class="tools"><a class="link" href="valve/review.html">Review the design ↗</a><a href="valve/explorer.html">Explore in 3D</a><a href="valve/HV01-B-Drawings.pdf">Drawings (PDF)</a></div>
+<details><summary>How did the stops perform?</summary>
+<p>An early scripted drag exceeded its angle limit and snapped back after rebuilding. That prompted a second check of both leaflets after each release and rebuild.</p>
+<p>All four stops held before and after reopening Revision B. The other leaflet stayed in place. A separate motion study replayed 81 positions over 3.2 seconds.</p>
+<a href="valve/data/manual.csv" download>Manual checks</a> · <a href="valve/data/playback.csv" download>Playback data</a></details></div>
+</article>
+<article>
+<figure>
+<video id="eggPreview" poster="egg-beater/media/hero_zero.png" src="egg-beater/media/one_turn.mp4" controls playsinline muted preload="none" aria-label="E4 crank driving the bronze and teal whisks in opposite directions"></video>
+<figcaption><button id="eggPlay" aria-controls="eggPreview" hidden>Play one turn</button><span id="phase" aria-live="polite">Opposite whisk rotations</span></figcaption>
+</figure>
+<div class="copy"><b>02 / Reverse engineering · E4</b><h2>Hand-cranked egg beater</h2>
+<p>One crank turn leaves each whisk 2/7 of a turn from its starting position. After seven turns, both whisks return to the start.</p>
+<div class="numbers"><span><strong>7</strong>crank turns</span><span><strong>±30</strong>whisk turns</span><span><strong>961</strong>poses</span></div>
+<div class="tools"><a class="link" href="egg-beater/review.html">Explore E4 ↗</a><a href="egg-beater/e4-motion.csv" download>Motion data</a><a href="egg-beater/e4-clearance.csv" download>Clearances</a></div>
+<details><summary>How close did the gears get?</summary>
+<p>Both pinions interfered with the original wheel and frame. Revised guide seats reduced radial play from 23 to 9 µm. After the redesign, all 210 component pairs cleared the interference test at each of 27 sampled visits, excluding coincident faces.</p>
+<p>The closest sampled gear gap was just 1.20 µm. Physical runout, assembly alignment and wear still need testing.</p>
+<a href="egg-beater/phase-checks.csv" download>Original pinion checks</a></details></div>
+</article>
+</section>
+<footer><span>Student CAD projects · Geometry derived from SOLIDWORKS assemblies.</span><span>CAD motion uses illustrative timing.</span></footer>
+</main>
+<script>
+const master = document.getElementById('btn');
+const valve = document.getElementById('valvePreview');
+const egg = document.getElementById('eggPreview');
+const valveButton = document.getElementById('valvePlay');
+const eggButton = document.getElementById('eggPlay');
+const phase = document.getElementById('phase');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let valvePlaying = false;
+
+function refresh() {
+  const running = !egg.paused && !egg.ended;
+  valveButton.dataset.playing = valvePlaying;
+  valveButton.textContent = valvePlaying ? 'Stop valve' : 'Play valve';
+  eggButton.dataset.playing = running;
+  eggButton.textContent = running ? 'Pause turn' : egg.ended ? 'Replay turn' : egg.currentTime ? 'Resume turn' : 'Play one turn';
+  if (!egg.error) phase.textContent = egg.ended ? '2/7 turn from the start' : 'Opposite whisk rotations';
+  master.textContent = running || valvePlaying ? 'Pause previews' : 'Play previews';
+}
+function setValve(play) {
+  if (valvePlaying !== play) valve.src = play ? 'assets/valve.gif' : 'assets/valve.png';
+  valvePlaying = play;
+  refresh();
+}
+function setEgg(play) {
+  if (!play) return egg.pause();
+  if (egg.ended) egg.currentTime = 0;
+  egg.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    egg.controls = true;
+    refresh();
+  });
+}
+egg.addEventListener('error', () => {
+  eggButton.hidden = true;
+  phase.innerHTML = '<a href="egg-beater/media/one_turn.mp4">Open the one-turn clip</a>';
+});
+for (const event of ['play','pause','ended']) egg.addEventListener(event, refresh);
+function previews(play) {
+  setValve(play);
+  if (!egg.error) setEgg(play);
+}
+master.onclick = () => previews(!valvePlaying && egg.paused);
+valveButton.onclick = () => setValve(!valvePlaying);
+eggButton.onclick = () => setEgg(egg.paused);
+reduced.addEventListener('change', event => { if (event.matches) previews(false); });
+egg.controls = false;
+master.hidden = valveButton.hidden = eggButton.hidden = false;
+refresh();
+</script>
+</html>

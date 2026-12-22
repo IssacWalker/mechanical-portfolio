@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HV01 • Revision B review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#112d3d;font:17px/1.55 'Segoe UI',sans-serif}main,header{width:min(1180px,91%);margin:auto}aside{background:#071e2b;color:#eef6f6}header,section,.pair{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}header{min-height:440px;padding:42px 0}h1,h2,h3{line-height:1.08;letter-spacing:-.04em;margin:.4em 0}h1{font-size:clamp(46px,5vw,74px)}h2{font-size:clamp(31px,4vw,46px)}h3{font-size:24px}small,b{font:600 14px/1.5 Consolas,monospace;color:#00766c;letter-spacing:.06em}header small{color:#76d9cf}a{color:#00675e;text-underline-offset:4px}header a{color:#ccece9}img,video{width:100%;display:block}section,article,footer{margin:60px 0}button,select{font:inherit;color:inherit;padding:8px 14px;border:1px solid #94b6b0;border-radius:5px;background:white;cursor:pointer}button{background:#076b63;color:white}input{width:100%;accent-color:#007971}figure{margin:0}figcaption,footer{font-size:15px;color:#385461}video,figure img{border-radius:10px}figcaption{margin-top:10px}.plot{background:white;border-radius:12px;padding:22px;box-shadow:0 4px 22px #142a3610}.num{font:600 32px Consolas;color:#007971;margin:15px 0}svg{width:100%;display:block}hr{border:0;border-top:1px solid #cfdcda}p{max-width:72ch}details{padding:18px 0}summary{cursor:pointer;font-weight:600}@media(max-width:770px){header,section,.pair{grid-template-columns:1fr;gap:20px}header{padding-bottom:28px}select{width:100%}article,section{margin:35px 0}body{font-size:16px}}
+</style>
+<aside><header><div><p><a href="../index.html">← All projects</a></p><small>HV01 &nbsp; / &nbsp; REVISION B &nbsp; / &nbsp; DESIGN REVIEW</small><h1>Bileaflet valve</h1><p>Two independent pivots. A 72° stroke. A rounded edge reduces the closed centerline gap by 56% while preserving the pivots.</p><a href="#edge">Inspect the clearance</a> &nbsp; · &nbsp; <a href="#motion">Watch the motion</a><p><a href="explorer.html">Move the leaflets in 3D ↗</a></p></div><img src="hero.jpg" alt="Oblique studio rendering with dark graphite leaflets"></header></aside>
+<main>
+<article id="edge"><small>01 &nbsp; / &nbsp; CLOSED GEOMETRY</small><h2>What changed at the rim?</h2><p>The smallest housing clearance is at a pin tip. The visible opening is at the outer edge of the leaflet. The center seam between leaflets is a third gap, measuring 0.218 mm. Only the outer edge changed. Amber shows the material added in Revision B.</p>
+<a href="sections.jpg"><img src="sections.jpg" alt="Two sections show the 0.02028 mm pin clearance and the reduction from 0.790 to 0.350 mm at the rim"></a></article>
+<section><div><h2>Why the corner matters</h2>
+<p>The outermost corner swings toward the wall before it moves away. Extending the existing 8.65 mm radius across the flat adds 0.440 mm at the middle and tapers to zero on either side. This reduces the local closed gap by 56% without changing the pin seats.</p>
+<p>Choose a profile and move the slider. The graph tracks one corner against the 9 mm bore radius. Negative values mean the corner crosses that radius. The curved inlet can differ from the cylinder. At maximum reach the corner is within the cylindrical region.</p>
+<p><b>RECOMMENDATION</b><br>The rounded edge keeps the pin clearance unchanged. Smaller gaps would require a new review of the moving corner.</p></div>
+<div class="plot"><label for="profile">Closed gap at the centerline</label><br>
+<select id="profile"><option value=".790326307">0.790 mm · Revision A flat</option><option value=".350326307" selected>0.350 mm · Revision B arc</option><option value=".250">0.250 mm · sensitivity</option><option value=".173">0.173 mm · sensitivity</option><option value=".127">0.127 mm · sensitivity</option></select>
+<div class="num" id="value"></div><div>Corner clearance to the bore cylinder</div>
+<svg viewBox="0 0 480 245" role="img" aria-label="Corner margin over the first 30 degrees"><rect x="49" y="193" width="411" height="20" fill="#ffe1d9"/><path d="M49 33H460M49 113H460M49 193H460" fill="none" stroke="#afc3c3"/><g fill="#48636c" font-size="14"><text x="8" y="38">0.8</text><text x="8" y="118">0.4</text><text x="8" y="198">0.0</text><text x="49" y="232">0°</text><text x="245" y="232">15°</text><text x="435" y="232">30°</text></g><path id="curve" stroke="#007971" stroke-width="3" fill="none"/><circle id="dot" r="6" fill="#c26021"/></svg>
+<label for="theta">Opening angle &nbsp; <strong id="angle"></strong></label>
+<input type="range" id="theta" min="0" max="30" step=".01" value="13.35"><button id="peak">Show closest point</button><p id="detail"></p></div></section>
+<details open><summary>Measurements and limits of the comparison</summary>
+<p>For each leaflet, the added solid was checked against the main frame at 73 poses in 1° steps. Both gave 0.17695 mm nearest sampled clearance at 13°. This is specific to the added region. The smallest overall distance remains at the pin. The exported Revision B leaflets matched the experimental solids in a two-way solid subtraction check. The STEP assembly contained 67 valid solids.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2922449/">Researchers comparing SJM and ATS valves (Table 1)</a> report 0.173 and 0.127 mm between closed leaflets and housings for different designs. Those models have 21.0 and 20.8 mm inner diameters. HV01 has an 18 mm bore. These figures are context only. With this profile, the corresponding centerline corners enter the solid frame near 13.3° by approximately 0.003 and 0.050 mm respectively.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4112919/">A separate hinge study</a> used a 0.100 mm reference and found poorer washout with the smallest gap tested. Its pocket geometry differs from HV01. No flow, tolerance, loading or clinical performance has been established here.</p>
+<a href="data/upper.csv">Upper added region</a> · <a href="data/lower.csv">Lower added region</a> · <a href="data/centerline.csv">Corner sensitivity</a><p><a href="data/stroke.csv">217 distinct angle pairs</a> · <a href="data/cycles.csv">18 mechanical cycles</a></p></details>
+<hr><article id="motion"><small>02 &nbsp; / &nbsp; KINEMATICS</small><h2>From seated to fully open</h2><a href="travel.jpg"><img src="travel.jpg" alt="Closed, 36 degrees and 72 degrees"></a>
+<p>Revision B completed 18 cycles across a disk reopen. Each leaflet moved independently and both moved together. Seven initial interference checks and 12 further checks at 13.35° passed. Its two angle limits rejected all 12 requests beyond the stops. Revision B passed all eight manual stop checks, four before saving and four after reopening. <a href="data/manual.csv">Manual results</a>.</p><p><a href="HV01-B-Drawings.pdf">Five A3 sheets (PDF)</a></p></article>
+<div class="pair"><figure><video controls muted loop playsinline preload="metadata" poster="hero.jpg" src="../assets/valve-motion.mp4"></video><figcaption>Three cycles with illustrative timing. <a href="data/playback.csv">81 verified positions</a> include the loop endpoint.</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="exploded.jpg" src="../assets/valve-assembly.mp4"></video><figcaption>Conceptual assembly sequence. The cuff and frame share one part. The separation path is for visibility only.</figcaption></figure></div>
+<section><figure><a href="exploded.jpg"><img src="exploded.jpg" alt="Two leaflets, metal frame and cuff shown apart"></a></figure><div><small>03 &nbsp; / &nbsp; SOLIDWORKS</small><h2>Inspect revision B</h2>
+<p><a href="explorer.html">Inspect the hinges in 3D</a> or <a href="HV01-B-Drawings.pdf">view the five dimensioned sheets</a>.</p>
+<p>The studio scenes show the rounded edge. Satin metal, dark graphite, polished pins and a fabric cuff are visual choices only. The native assembly uses simpler component finishes.</p>
+<a href="hero.jpg">Assembly render</a></div></section>
+<footer>HV01 B &nbsp; / &nbsp; Educational mechanical study &nbsp; / &nbsp; Nominal geometry only</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),p=el('profile'),t=el('theta'),rad=Math.PI/180;
+function draw(jump=false){
+const z=9-Number(p.value),a=z-2.399673693,h=1.405244737+(z-8.209673693)*Math.tan(rad*10),worst=Math.atan2(h,a)/rad;
+if(jump)t.value=worst;
+const d=x=>6.600326307-a*Math.cos(rad*x)-h*Math.sin(rad*x),q=Number(t.value),v=d(q);
+el('angle').textContent=q.toFixed(2)+'°';el('value').textContent=v.toFixed(4)+' mm';el('value').style.color=v<0?'#aa360e':'#007971';
+el('curve').setAttribute('d',Array.from({length:301},(_,i)=>(i?'L':'M')+(49+i*1.37)+' '+(193-200*d(i/10))).join(' '));
+el('dot').setAttribute('cx',49+q*13.7);el('dot').setAttribute('cy',193-200*v);
+el('detail').textContent='Closest at '+worst.toFixed(2)+'° with '+d(worst).toFixed(4)+' mm remaining.'+(d(worst)<0?' The corner enters the frame.':'');
+}
+p.onchange=()=>draw(true);t.oninput=()=>draw();el('peak').onclick=()=>draw(true);draw(true)
+</script></html>
